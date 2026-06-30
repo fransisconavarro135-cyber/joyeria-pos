@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="app-window-title">La Central - Punto de Venta</title>
+    <!-- CSS Estilos Locales -->
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="login-container" class="login-screen">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="gold-logo">✨</div>
+                <h1 id="brand-name-login">La Central</h1>
+                <p>CONTROL DE INVENTARIO Y PUNTO DE VENTA</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Usuario</label>
+                    <input type="text" id="login-username" placeholder="Ingresa tu usuario" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <div id="login-error" class="error-msg hidden"></div>
+                <button type="submit" class="btn btn-gold btn-block">Iniciar Sesión</button>
+            </form>
+            <button id="btn-theme-toggle-login" class="theme-toggle-btn" style="margin-top: 1.25rem;" title="Cambiar tema claro/oscuro" onclick="toggleTheme()">
+                <span class="theme-icon" id="theme-icon-login">🌙</span>
+                <span id="theme-label-login">Modo Oscuro</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL DE LA APLICACIÓN -->
+    <div id="app-container" class="app-layout hidden">
+        
+        <!-- SIDEBAR DE NAVEGACIÓN -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg class="brand-logo-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 22 8.5 12 22 2 8.5 12 2"/>
+                    <polyline points="2 8.5 12 13 22 8.5"/>
+                    <line x1="12" y1="2" x2="12" y2="13"/>
+                </svg>
+                <span id="brand-name-sidebar">La Central</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="section-pos" id="nav-pos">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                        </svg>
+                    </span>
+                    Punto de Venta
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-taller" id="nav-taller">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.3C.5 6.7.9 9.8 2.9 11.8c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.6z"/>
+                        </svg>
+                    </span>
+                    Taller (Fabricación)
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-inventario" id="nav-inventario">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M12 2L2 9l10 13 10-13L12 2zm0 3.3L18.4 9H5.6L12 5.3zM5.1 11h13.8l-6.9 9-6.9-9z"/>
+                        </svg>
+                    </span>
+                    Inventario
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-tickets" id="nav-tickets">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M22 10V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4c1.1 0 2 .9 2 2s-.9 2-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4c-1.1 0-2-.9-2-2s.9-2 2-2zm-9 7.5h-2v-2h2v2zm0-4.5h-2v-2h2v2zm0-4.5h-2v-2h2v2z"/>
+                        </svg>
+                    </span>
+                    Historial de Ventas
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-kardex-view" id="nav-kardex-view">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M20 6h-2.18c.07-.31.18-.61.18-.93C18 3.37 16.63 2 15 2c-.95 0-1.78.42-2.38 1.07L12 3.77l-.63-.7C10.78 2.42 9.95 2 9 2 7.37 2 6 3.37 6 5.07c0 .32.11.62.18.93H4C2.9 6 2 6.9 2 8v13c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 17H4V8h16v13z"/>
+                        </svg>
+                    </span>
+                    Kardex de Artículos
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-reportes" id="nav-reportes">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/>
+                        </svg>
+                    </span>
+                    Reportes
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-usuarios" id="nav-usuarios">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 8 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.83 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </span>
+                    Usuarios
+                </a>
+                <a href="#" class="menu-item admin-only" data-target="section-configuracion" id="nav-configuracion">
+                    <span class="icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                            <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        </svg>
+                    </span>
+                    Configuración
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div id="user-display-name" class="user-name">Administrador</div>
+                    <div id="user-display-role" class="user-role">Administrador</div>
+                </div>
+                <button id="btn-theme-toggle" class="theme-toggle-btn" title="Cambiar tema claro/oscuro">
+                    <span class="theme-icon" id="theme-icon">🌙</span>
+                    <span id="theme-label">Modo Oscuro</span>
+                </button>
+                <button id="btn-logout" class="btn btn-outline btn-logout">Cerrar Sesión</button>
+            </div>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="section-title">Punto de Venta</h1>
+                <div class="header-datetime" id="live-datetime">Martes, 23 de Junio de 2026 - 17:00:00</div>
+            </header>
+
+            <div class="section-container">
+                
+                <!-- SECCIÓN 1: PUNTO DE VENTA (POS) -->
+                <section id="section-pos" class="app-section active">
+                    <div class="pos-grid">
+                        <!-- PANEL IZQUIERDO: CATÁLOGO DE PRODUCTOS -->
+                        <div class="pos-left-panel">
+                            <div class="search-bar-container">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" id="pos-search-input" placeholder="Buscar por código de barras, nombre o metal..." autocomplete="off">
+                                <div id="pos-search-results" class="search-results-dropdown hidden"></div>
+                            </div>
+                            
+                            <!-- Categorías de Filtrado Rápido -->
+                            <div class="catalog-categories-container">
+                                <button type="button" class="category-pill active" data-category="todas">✨ Todos</button>
+                                <button type="button" class="category-pill" data-category="Anillos">Anillos</button>
+                                <button type="button" class="category-pill" data-category="Cadenas">Cadenas</button>
+                                <button type="button" class="category-pill" data-category="Pulseras">Pulseras</button>
+                                <button type="button" class="category-pill" data-category="Relojes">Relojes</button>
+                                <button type="button" class="category-pill" data-category="Dijes">Dijes</button>
+                                <button type="button" class="category-pill" data-category="Aretes">Aretes</button>
+                                <button type="button" class="category-pill" data-category="Otros">Otros</button>
+                            </div>
+                            
+                            <!-- Grid de Catálogo -->
+                            <div class="catalog-grid-wrapper">
+                                <div class="catalog-grid" id="pos-catalog-grid">
+                                    <!-- Cargado dinámicamente con JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PANEL DERECHO: DETALLES DE CARRITO Y PAGO -->
+                        <div class="pos-right-panel">
+                            <!-- Detalle de Venta (Carrito) -->
+                            <div class="cart-card card">
+                                <div class="card-header">
+                                    <h2>Detalle de Venta</h2>
+                                    <button id="btn-clear-cart" class="btn btn-sm btn-danger">Vaciar</button>
+                                </div>
+                                <div class="cart-table-wrapper">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Descripción</th>
+                                                <th class="text-center">Cant.</th>
+                                                <th class="text-right">Total</th>
+                                                <th class="text-center"></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="cart-items-body">
+                                            <!-- Items agregados dinámicamente -->
+                                            <tr class="empty-row">
+                                                <td colspan="4" class="text-center">El carrito está vacío. Haga click en un producto para agregarlo.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Cobro -->
+                            <div class="checkout-card card">
+                                <h2>Total a Cobrar</h2>
+                                <div class="total-display" id="pos-total-display">$0.00</div>
+                                
+                                <div class="checkout-form">
+                                    <div class="form-group">
+                                        <label for="pos-customer-name">Nombre del Cliente (Opcional)</label>
+                                        <input type="text" id="pos-customer-name" placeholder="Público General">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label>Método de Pago</label>
+                                        <div class="payment-methods-tabs">
+                                            <button type="button" class="pay-tab active" data-method="efectivo">💵 Efectivo</button>
+                                            <button type="button" class="pay-tab" data-method="tarjeta">💳 Tarjeta</button>
+                                            <button type="button" class="pay-tab" data-method="mixto">🔄 Mixto</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="payment-input-group" class="payment-inputs">
+                                        <!-- Inputs dinámicos según el método de pago -->
+                                        <div id="pay-efectivo-inputs">
+                                            <div class="form-group">
+                                                <label for="pos-cash-received">Efectivo Recibido</label>
+                                                <div class="input-money-wrapper">
+                                                    <span class="currency-symbol">$</span>
+                                                    <input type="number" id="pos-cash-received" class="input-lg" placeholder="0.00" min="0" step="any">
+                                                </div>
+                                            </div>
+                                            <div class="change-display">
+                                                <span>Cambio:</span>
+                                                <strong id="pos-change-display">$0.00</strong>
+                                            </div>
+                                        </div>
+
+                                        <div id="pay-tarjeta-inputs" class="hidden">
+                                            <div class="alert alert-info">
+                                                Procese el pago en la terminal bancaria por el monto indicado antes de finalizar la venta.
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="pos-card-folio">No. Autorización / Folio Terminal <span style="color:#ba1a1a;">*</span></label>
+                                                <input type="text" id="pos-card-folio" placeholder="Ej: 123456" autocomplete="off" maxlength="30" style="letter-spacing: 1px;" oninput="hideFolioWarning()">
+                                                <span id="folio-warning-card" style="display:none; color:#ba1a1a; font-size:0.8rem; font-weight:600; margin-top:0.3rem; display:none; align-items:center; gap:0.3rem;">
+                                                    ⚠️ Requerido para cerrar el ticket con tarjeta
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div id="pay-mixto-inputs" class="hidden">
+                                            <div class="form-group">
+                                                <label for="pos-mixto-cash">Monto en Efectivo</label>
+                                                <div class="input-money-wrapper">
+                                                    <span class="currency-symbol">$</span>
+                                                    <input type="number" id="pos-mixto-cash" placeholder="0.00" min="0" step="any">
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="pos-mixto-card">Monto en Tarjeta</label>
+                                                <div class="input-money-wrapper">
+                                                    <span class="currency-symbol">$</span>
+                                                    <input type="number" id="pos-mixto-card" placeholder="0.00" min="0" step="any" readonly>
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="pos-mixto-folio">No. Autorización / Folio Terminal <span style="color:#ba1a1a;">*</span></label>
+                                                <input type="text" id="pos-mixto-folio" placeholder="Ej: 123456" autocomplete="off" maxlength="30" style="letter-spacing: 1px;" oninput="hideFolioWarning()">
+                                                <span id="folio-warning-mixto" style="display:none; color:#ba1a1a; font-size:0.8rem; font-weight:600; margin-top:0.3rem; align-items:center; gap:0.3rem;">
+                                                    ⚠️ Requerido para cerrar el ticket con tarjeta
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button id="btn-complete-sale" class="btn btn-gold btn-block btn-lg" style="margin-top: 1.5rem;">Registrar y Generar Ticket</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2: TALLER / MANDAR A FABRICAR -->
+                <section id="section-taller" class="app-section">
+                    <div class="section-actions">
+                        <div class="search-filter-row">
+                            <input type="text" id="taller-search" placeholder="Buscar orden por cliente o detalles...">
+                            <select id="taller-filter-status">
+                                <option value="todos">Todos los estados</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Taller">En Taller</option>
+                                <option value="Listo para Entrega">Listo para Entrega</option>
+                                <option value="Entregado">Entregado</option>
+                            </select>
+                        </div>
+                        <button id="btn-new-order" class="btn btn-gold">+ Nueva Orden de Fabricación</button>
+                    </div>
+
+                    <div class="card card-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Cliente</th>
+                                    <th>Teléfono</th>
+                                    <th>Detalles de Pieza</th>
+                                    <th>Metal</th>
+                                    <th>Precio</th>
+                                    <th>Anticipo</th>
+                                    <th>Saldo</th>
+                                    <th>Fecha Entrega</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="taller-orders-body">
+                                <!-- Cargado dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3: INVENTARIO -->
+                <section id="section-inventario" class="app-section">
+                    <div class="section-actions">
+                        <div class="search-filter-row">
+                            <input type="text" id="inventario-search" placeholder="Buscar por código, nombre, metal o categoría...">
+                            <select id="inventario-filter-category">
+                                <option value="todas">Todas las categorías</option>
+                                <option value="Anillos">Anillos</option>
+                                <option value="Cadenas">Cadenas</option>
+                                <option value="Pulseras">Pulseras</option>
+                                <option value="Relojes">Relojes</option>
+                                <option value="Dijes">Dijes</option>
+                                <option value="Aretes">Aretes</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                        <button id="btn-new-product" class="btn btn-gold">+ Nuevo Producto</button>
+                    </div>
+
+                    <div class="card card-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Código Barras</th>
+                                    <th>Nombre del Producto</th>
+                                    <th>Categoría</th>
+                                    <th>Metal / Material</th>
+                                    <th>Peso (gr)</th>
+                                    <th class="text-right">Precio</th>
+                                    <th class="text-center">Stock</th>
+                                    <th class="text-center">Etiqueta</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventario-products-body">
+                                <!-- Cargado dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7: HISTORIAL DE VENTAS (TICKETS) -->
+                <section id="section-tickets" class="app-section">
+                    <div class="section-actions">
+                        <div class="search-filter-row">
+                            <input type="text" id="tickets-search" placeholder="Buscar por cliente, folio o método de pago...">
+                            <input type="date" id="tickets-filter-date" class="form-control" style="flex-grow: 1;">
+                        </div>
+                        <button id="btn-refresh-tickets" class="btn btn-outline">🔄 Actualizar</button>
+                    </div>
+
+                    <div class="card card-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Cajero</th>
+                                    <th>Método de Pago</th>
+                                    <th class="text-right">Total</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tickets-table-body">
+                                <!-- Cargado dinámicamente -->
+                                <tr class="empty-row">
+                                    <td colspan="7" class="text-center">Cargando ventas...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4: REPORTES (ADMIN ONLY) -->
+                <section id="section-reportes" class="app-section admin-only">
+                    <div class="stats-grid">
+                        <!-- HOY -->
+                        <div class="stats-card card">
+                            <span class="stats-icon">💰</span>
+                            <div class="stats-info">
+                                <h3>Ventas Joyería Hoy</h3>
+                                <div id="stat-today-sales" class="stats-value">$0.00</div>
+                                <p id="stat-today-count">0 transacciones</p>
+                            </div>
+                        </div>
+                        <div class="stats-card card">
+                            <span class="stats-icon">🛠️</span>
+                            <div class="stats-info">
+                                <h3>Ingresos Taller Hoy</h3>
+                                <div id="stat-today-workshop" class="stats-value">$0.00</div>
+                                <p>Anticipos y abonos</p>
+                            </div>
+                        </div>
+                        <div class="stats-card card">
+                            <span class="stats-icon">📈</span>
+                            <div class="stats-info">
+                                <h3>Total Ingresos Hoy</h3>
+                                <div id="stat-today-business" class="stats-value">$0.00</div>
+                                <p>Joyería + Taller</p>
+                            </div>
+                        </div>
+                        
+                        <!-- ACUMULADOS -->
+                        <div class="stats-card card">
+                            <span class="stats-icon">🏛️</span>
+                            <div class="stats-info">
+                                <h3>Ventas Joyería (Total)</h3>
+                                <div id="stat-total-sales" class="stats-value">$0.00</div>
+                                <p id="stat-total-count">0 transacciones</p>
+                            </div>
+                        </div>
+                        <div class="stats-card card">
+                            <span class="stats-icon">⚙️</span>
+                            <div class="stats-info">
+                                <h3>Ingresos Taller (Total)</h3>
+                                <div id="stat-total-workshop" class="stats-value">$0.00</div>
+                                <p id="stat-total-workshop-details" style="font-size: 0.72rem; color: var(--text-muted);">Contratado: $0.00 | Pendiente: $0.00</p>
+                            </div>
+                        </div>
+                        <div class="stats-card card">
+                            <span class="stats-icon">📊</span>
+                            <div class="stats-info">
+                                <h3>Total General Acumulado</h3>
+                                <div id="stat-total-business" class="stats-value">$0.00</div>
+                                <p>Ingresos totales locales</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reports-charts-row">
+                        <div class="card chart-container-card">
+                            <h2>Ventas de los Últimos 7 Días</h2>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-sales-weekly"></canvas>
+                            </div>
+                        </div>
+                        <div class="card chart-container-card">
+                            <h2>Ventas por Método de Pago</h2>
+                            <div class="chart-wrapper flex-center">
+                                <div class="doughnut-chart-box">
+                                    <canvas id="chart-payment-methods"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5: USUARIOS (ADMIN ONLY) -->
+                <section id="section-usuarios" class="app-section admin-only">
+                    <div class="section-actions">
+                        <h2>Personal y Cajeros</h2>
+                        <button id="btn-new-user" class="btn btn-gold">+ Nuevo Usuario</button>
+                    </div>
+
+                    <div class="card card-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Usuario</th>
+                                    <th>Nombre Completo</th>
+                                    <th>Rol</th>
+                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usuarios-table-body">
+                                <!-- Cargado dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6: CONFIGURACIÓN (ADMIN ONLY) -->
+                <section id="section-configuracion" class="app-section admin-only">
+                    <div class="card" style="max-width: 600px; margin: 0 auto;">
+                        <div class="card-header">
+                            <h2>Configuración de la Joyería y Ticket</h2>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                            Los datos ingresados aquí se guardan localmente y se aplican automáticamente en las pantallas del sistema, tickets y etiquetas de joyería.
+                        </p>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label for="set-store-name">Nombre de la Joyería</label>
+                                <input type="text" id="set-store-name" required placeholder="Ej: La Central">
+                            </div>
+                            <div class="form-group">
+                                <label for="set-store-subtitle">Giro / Eslogan del Ticket</label>
+                                <input type="text" id="set-store-subtitle" placeholder="Ej: JOYERÍA Y TALLER">
+                            </div>
+                            <div class="form-group">
+                                <label for="set-store-address">Dirección comercial</label>
+                                <input type="text" id="set-store-address" placeholder="Ej: Av. Principal #100, Col. Centro">
+                            </div>
+                            <div class="form-group">
+                                <label for="set-store-phone">Teléfono del negocio</label>
+                                <input type="text" id="set-store-phone" placeholder="Ej: 555-123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="set-ticket-footer">Mensaje al Pie de Ticket (Ventas)</label>
+                                <textarea id="set-ticket-footer" rows="2" placeholder="Ej: Conserve su ticket para cambios..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="set-order-footer">Mensaje al Pie del Recibo de Taller (Fabricación)</label>
+                                <textarea id="set-order-footer" rows="2" placeholder="Ej: Garantía de hechura. Anticipo mínimo del 30%..."></textarea>
+                            </div>
+                            
+                            <!-- Configuración de Impresora y Auto-Impresión -->
+                            <div class="form-group border-top" style="margin-top: 1.5rem; padding-top: 1.5rem;">
+                                <label style="font-weight: bold; color: var(--gold);">Configuración de Impresión (Local)</label>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label for="set-default-printer">Impresora por Defecto</label>
+                                    <select id="set-default-printer">
+                                        <option value="">Predeterminada del Sistema</option>
+                                    </select>
+                                </div>
+                                <div class="form-group col-6" style="display: flex; align-items: flex-end; padding-bottom: 0.5rem;">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="set-auto-print" checked> Auto-imprimir ticket al vender
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <span class="form-help-text" style="margin-top: -0.5rem; display: block; margin-bottom: 1.5rem;">
+                                    Permite imprimir tickets y comprobantes silenciosamente sin abrir cuadros de diálogo del sistema al finalizar la venta o registrar anticipos.
+                                </span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-gold btn-block">Guardar Configuración</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8: KARDEX GLOBAL DE ARTÍCULOS -->
+                <section id="section-kardex-view" class="app-section">
+                    <!-- Barra de filtros y búsqueda -->
+                    <div class="card" style="margin-bottom: 1.25rem; padding: 1rem 1.25rem;">
+                        <div class="kardex-filters-row" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end;">
+                            <div class="form-group" style="flex: 2; min-width: 200px; margin: 0;">
+                                <label for="kardex-global-search" style="font-size: 0.82rem; margin-bottom: 0.3rem; display: block;">Buscar artículo</label>
+                                <input type="text" id="kardex-global-search" placeholder="Nombre del producto o código de barras..." oninput="filterKardexGlobal()" autocomplete="off">
+                            </div>
+                            <div class="form-group" style="flex: 1; min-width: 150px; margin: 0;">
+                                <label for="kardex-global-type" style="font-size: 0.82rem; margin-bottom: 0.3rem; display: block;">Tipo de movimiento</label>
+                                <select id="kardex-global-type" onchange="filterKardexGlobal()">
+                                    <option value="">Todos</option>
+                                    <option value="entrada">Entradas</option>
+                                    <option value="salida">Salidas</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="flex: 1; min-width: 150px; margin: 0;">
+                                <label for="kardex-global-date" style="font-size: 0.82rem; margin-bottom: 0.3rem; display: block;">Filtrar por fecha</label>
+                                <input type="date" id="kardex-global-date" onchange="filterKardexGlobal()">
+                            </div>
+                            <div style="flex-shrink: 0;">
+                                <button class="btn btn-outline" onclick="clearKardexFilters()" title="Limpiar filtros">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 4px; vertical-align: middle;">
+                                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                                    </svg>
+                                    Limpiar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contador de resultados -->
+                    <div style="margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.88rem;">
+                        Mostrando <strong id="kardex-result-count">0</strong> movimientos
+                    </div>
+
+                    <!-- Tabla de movimientos global -->
+                    <div class="card card-table">
+                        <div style="overflow-x: auto;">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha / Hora</th>
+                                        <th>Artículo</th>
+                                        <th>Código</th>
+                                        <th>Tipo</th>
+                                        <th>Concepto</th>
+                                        <th class="text-center">Cantidad</th>
+                                        <th class="text-center">Ticket</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="kardex-global-body">
+                                    <!-- Cargado dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALES ==================== -->
+
+    <!-- MODAL PRODUCTO (NUEVO/EDITAR) -->
+    <div id="modal-product" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Nuevo Producto</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="product-barcode">Código de Barras</label>
+                        <div class="input-with-action">
+                            <input type="text" id="product-barcode" required>
+                            <button type="button" id="btn-gen-barcode" class="btn btn-sm btn-outline" title="Generar código aleatorio">Generar</button>
+                        </div>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="product-name">Nombre de la Joya</label>
+                        <input type="text" id="product-name" required placeholder="Ej: Anillo de oro 14K">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="product-category">Categoría</label>
+                        <select id="product-category" required>
+                            <option value="Anillos">Anillos</option>
+                            <option value="Cadenas">Cadenas</option>
+                            <option value="Pulseras">Pulseras</option>
+                            <option value="Relojes">Relojes</option>
+                            <option value="Dijes">Dijes</option>
+                            <option value="Aretes">Aretes</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="product-metal">Metal / Ley</label>
+                        <input type="text" id="product-metal" placeholder="Ej: Oro 14K, Plata 925">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-4">
+                        <label for="product-weight">Peso (gr)</label>
+                        <input type="number" id="product-weight" step="0.01" min="0" value="0">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="product-price">Precio Público</label>
+                        <input type="number" id="product-price" required step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="product-stock">Stock Inicial</label>
+                        <input type="number" id="product-stock" required min="0" value="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Descripción / Notas</label>
+                    <textarea id="product-description" rows="2" placeholder="Detalles de gemas, quilataje, grabados..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Vista Previa de Código de Barras</label>
+                    <div style="background: white; padding: 10px; border-radius: 12px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--md-outline-variant); min-height: 75px;">
+                        <svg id="modal-barcode-preview" style="max-height: 55px; max-width: 100%;"></svg>
+                    </div>
+                </div>
+                <div class="modal-footer" style="padding-top: 1rem;">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-gold">Guardar Producto</button>
+                    <button type="button" id="btn-save-print-product" class="btn btn-success">Guardar e Imprimir Etiqueta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ORDEN DE TALLER (NUEVA) -->
+    <div id="modal-order" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Nueva Orden de Fabricación (Taller)</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="order-form">
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="order-customer-name">Nombre del Cliente</label>
+                        <input type="text" id="order-customer-name" required placeholder="Ej: Juan Pérez">
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="order-customer-phone">Teléfono de Contacto</label>
+                        <input type="tel" id="order-customer-phone" required placeholder="Ej: 555-123-4567">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-4">
+                        <label for="order-metal">Metal Solicitado</label>
+                        <input type="text" id="order-metal" placeholder="Ej: Oro Blanco 14K">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="order-weight">Peso Estimado (gr)</label>
+                        <input type="number" id="order-weight" step="0.01" value="0">
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="order-delivery-date">Fecha de Compromiso</label>
+                        <input type="date" id="order-delivery-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="order-details">Especificaciones del Diseño (Detalle exacto del encargo)</label>
+                    <textarea id="order-details" rows="3" required placeholder="Ej: Hechura de argolla estilo media caña, talla 8, con grabado interno 'A & B 14-02-2026' y acabado brillante."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-4">
+                        <label for="order-total-price">Precio Acordado</label>
+                        <div class="input-money-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="order-total-price" required step="0.01" min="0" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="order-deposit">Anticipo Recibido</label>
+                        <div class="input-money-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="order-deposit" required step="0.01" min="0" value="0">
+                        </div>
+                    </div>
+                    <div class="form-group col-4">
+                        <label for="order-payment-method">Método Pago Anticipo</label>
+                        <select id="order-payment-method" required>
+                            <option value="efectivo">💵 Efectivo</option>
+                            <option value="tarjeta">💳 Tarjeta</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-gold">Crear Orden</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DETALLE DE ORDEN Y ABONOS -->
+    <div id="modal-order-details" class="modal-overlay hidden">
+        <div class="modal modal-lg">
+            <div class="modal-header">
+                <h2>Detalle de Orden de Taller - Folio <span id="detail-folio">0</span></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-summary-grid">
+                    <div class="order-summary-left">
+                        <h3>Información de la Orden</h3>
+                        <p><strong>Cliente:</strong> <span id="detail-customer"></span></p>
+                        <p><strong>Teléfono:</strong> <span id="detail-phone"></span></p>
+                        <p><strong>Fecha de Orden:</strong> <span id="detail-order-date"></span></p>
+                        <p><strong>Fecha de Entrega:</strong> <span id="detail-delivery-date"></span></p>
+                        <p><strong>Metal:</strong> <span id="detail-metal"></span></p>
+                        <p><strong>Peso Est. (gr):</strong> <span id="detail-weight"></span></p>
+                        <p class="order-notes-box"><strong>Detalles del Trabajo:</strong><br><span id="detail-details"></span></p>
+                    </div>
+                    <div class="order-summary-right">
+                        <div class="financial-balance-box">
+                            <div class="fin-row"><span>Precio Total:</span><strong id="detail-total">$0.00</strong></div>
+                            <div class="fin-row"><span>Total Abonado:</span><strong class="text-success" id="detail-deposit">$0.00</strong></div>
+                            <div class="fin-row border-top"><span>Saldo Pendiente:</span><strong class="text-danger" id="detail-balance">$0.00</strong></div>
+                        </div>
+
+                        <div class="status-change-box">
+                            <label for="detail-status-select"><strong>Estado de Fabricación:</strong></label>
+                            <div class="flex-row">
+                                <select id="detail-status-select" class="form-control">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="En Taller">En Taller</option>
+                                    <option value="Listo para Entrega">Listo para Entrega</option>
+                                    <option value="Entregado">Entregado</option>
+                                </select>
+                                <button id="btn-update-status" class="btn btn-gold">Actualizar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="modal-divider">
+
+                <div class="payments-section-grid">
+                    <!-- Registro de nuevo abono -->
+                    <div class="new-payment-box">
+                        <h3>Registrar Abono</h3>
+                        <form id="payment-form">
+                            <input type="hidden" id="payment-order-id">
+                            <div class="form-group">
+                                <label for="payment-amount">Monto del Abono</label>
+                                <div class="input-money-wrapper">
+                                    <span class="currency-symbol">$</span>
+                                    <input type="number" id="payment-amount" required step="0.01" min="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Método de Pago</label>
+                                <div class="flex-row gap-2">
+                                    <label class="radio-label">
+                                        <input type="radio" name="payment-method-radio" value="efectivo" checked> Efectivo
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="payment-method-radio" value="tarjeta"> Tarjeta
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" id="btn-register-payment" class="btn btn-success btn-block">Registrar Abono</button>
+                        </form>
+                    </div>
+
+                    <!-- Tabla de historial de pagos -->
+                    <div class="payments-history-box">
+                        <h3>Historial de Pagos</h3>
+                        <div class="table-wrapper-sm">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha / Hora</th>
+                                        <th>Método</th>
+                                        <th class="text-right">Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="order-payments-history-body">
+                                    <!-- Cargado dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="btn-print-order-receipt">Imprimir Comprobante</button>
+                <button type="button" class="btn btn-gold modal-cancel">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL USUARIO (NUEVO/EDITAR) -->
+    <div id="modal-user" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="user-modal-title">Nuevo Usuario</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <div class="form-group">
+                    <label for="user-username">Nombre de Usuario (Login)</label>
+                    <input type="text" id="user-username" required placeholder="Ej: cajero_norte">
+                </div>
+                <div class="form-group">
+                    <label for="user-name">Nombre Completo</label>
+                    <input type="text" id="user-name" required placeholder="Ej: María Rodríguez">
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Rol en el Sistema</label>
+                    <select id="user-role" required>
+                        <option value="cashier">Cajero</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-password" id="user-password-label">Contraseña</label>
+                    <input type="password" id="user-password" required placeholder="Mínimo 6 caracteres">
+                    <span id="user-password-help" class="form-help-text hidden">Deja en blanco para conservar la actual.</span>
+                </div>
+                <div class="form-group" id="user-active-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="user-active" checked> Usuario Activo
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel">Cancelar</button>
+                    <button type="submit" class="btn btn-gold">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KARDEX (MOVIMIENTOS DE ARTÍCULO) -->
+    <div id="modal-kardex" class="modal-overlay hidden">
+        <div class="modal modal-lg" style="max-width: 800px;">
+            <div class="modal-header">
+                <h2>Kardex / Historial de Movimientos</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Información resumida del producto -->
+                <div class="kardex-product-info-box" style="margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding: 1rem; background-color: var(--md-surface-container-low); border-radius: 12px; border: 1px solid var(--border-color);">
+                    <div>
+                        <p style="margin: 0.2rem 0;"><strong>Artículo:</strong> <span id="kardex-product-name" style="color: var(--gold); font-weight: bold;">-</span></p>
+                        <p style="margin: 0.2rem 0;"><strong>Código de Barras:</strong> <span id="kardex-product-barcode">-</span></p>
+                    </div>
+                    <div>
+                        <p style="margin: 0.2rem 0;"><strong>Categoría:</strong> <span id="kardex-product-category">-</span></p>
+                        <p style="margin: 0.2rem 0;"><strong>Stock Actual:</strong> <span id="kardex-product-stock" style="font-weight: bold;">-</span></p>
+                    </div>
+                </div>
+
+                <h3>Historial de Entradas y Salidas</h3>
+                <div class="table-wrapper-sm" style="max-height: 400px; overflow-y: auto;">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Fecha / Hora</th>
+                                <th>Tipo</th>
+                                <th>Concepto</th>
+                                <th class="text-center">Cantidad</th>
+                                <th class="text-center">Ticket</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kardex-movements-body">
+                            <!-- Cargado dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-gold modal-cancel">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== ELEMENTOS OCULTOS PARA IMPRESIÓN ==================== -->
+
+    <!-- TICKET DE VENTA (ESTILO TÉRMICO DE 80MM) -->
+    <div id="print-ticket-overlay" class="print-only">
+        <div class="ticket-container">
+            <div class="ticket-header">
+                <h2>✨ <span id="print-ticket-store-name">La Central</span> ✨</h2>
+                <p class="subtitle" id="print-ticket-store-subtitle">JOYERÍA Y TALLER</p>
+                <p id="print-ticket-store-address">Av. Principal #100</p>
+                <p>Tel: <span id="print-ticket-store-phone">555-123-4567</span></p>
+                <p class="divider">===============================</p>
+                <p class="ticket-type">TICKET DE COMPRA</p>
+            </div>
+            
+            <div class="ticket-meta">
+                <p><strong>Folio Venta:</strong> #<span id="print-ticket-id">0000</span></p>
+                <p><strong>Fecha:</strong> <span id="print-ticket-date">23/06/2026 17:00</span></p>
+                <p><strong>Atendió:</strong> <span id="print-ticket-cashier">Vendedor</span></p>
+                <p><strong>Cliente:</strong> <span id="print-ticket-customer">Público General</span></p>
+                <p class="divider">-------------------------------</p>
+            </div>
+            
+            <table class="ticket-items">
+                <thead>
+                    <tr>
+                        <th class="align-left" style="width: 50%;">Descripción</th>
+                        <th class="align-center" style="width: 12%;">Cant</th>
+                        <th class="align-right" style="width: 18%;">P.Unit</th>
+                        <th class="align-right" style="width: 20%;">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="print-ticket-items-body">
+                    <!-- Dinámico -->
+                </tbody>
+            </table>
+            
+            <div class="ticket-financials">
+                <p class="divider">-------------------------------</p>
+                <div class="financial-row"><span>TOTAL:</span><strong id="print-ticket-total">$0.00</strong></div>
+                <p class="divider">-------------------------------</p>
+                <div id="print-ticket-payment-details">
+                    <!-- Detalles dinámicos del pago -->
+                </div>
+            </div>
+            
+            <div class="ticket-footer">
+                <p class="divider">===============================</p>
+                <p class="thanks-msg">¡GRACIAS POR SU PREFERENCIA!</p>
+                <p class="fine-print" id="print-ticket-store-footer">Las piezas compradas no tienen cambios ni devoluciones después de 7 días. Los trabajos del taller tienen garantía de hechura.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TICKET DE ORDEN DE TRABAJO / COMPROBANTE DE ANTICIPO -->
+    <div id="print-order-overlay" class="print-only">
+        <div class="ticket-container">
+            <div class="ticket-header">
+                <h2>✨ <span id="print-order-store-name">La Central</span> ✨</h2>
+                <p class="subtitle" id="print-order-store-subtitle">COMPROBANTE DE TALLER</p>
+                <p id="print-order-store-address">Av. Principal #100</p>
+                <p>Tel: <span id="print-order-store-phone">555-123-4567</span></p>
+                <p class="divider">===============================</p>
+            </div>
+            
+            <div class="ticket-meta">
+                <p><strong>Folio Orden:</strong> #<span id="print-order-id-txt">0000</span></p>
+                <p><strong>Fecha Registro:</strong> <span id="print-order-date-txt">23/06/2026</span></p>
+                <p><strong>Fecha Entrega:</strong> <strong><span id="print-order-delivery-txt"></span></strong></p>
+                <p><strong>Cliente:</strong> <span id="print-order-customer-txt"></span></p>
+                <p><strong>Teléfono:</strong> <span id="print-order-phone-txt"></span></p>
+                <p class="divider">-------------------------------</p>
+            </div>
+            
+            <div class="order-details-print">
+                <p><strong>Detalle de Fabricación:</strong></p>
+                <p id="print-order-details-txt" class="notes-print"></p>
+                <p><strong>Metal:</strong> <span id="print-order-metal-txt"></span></p>
+                <p><strong>Peso Estimado:</strong> <span id="print-order-weight-txt">0</span> gr</p>
+                <p class="divider">-------------------------------</p>
+            </div>
+            
+            <div class="ticket-financials">
+                <div class="financial-row"><span>Precio Acordado:</span><span id="print-order-total-txt">$0.00</span></div>
+                <div class="financial-row"><span>Total Anticipos:</span><span id="print-order-deposit-txt">$0.00</span></div>
+                <div class="financial-row font-large"><span>SALDO RESTANTE:</span><strong id="print-order-balance-txt">$0.00</strong></div>
+                <p class="divider">-------------------------------</p>
+                <div id="print-order-payments-list">
+                    <!-- Detalle de pagos/abonos y métodos de pago -->
+                </div>
+                <p class="divider">-------------------------------</p>
+                <p><strong>Estado Actual:</strong> <span id="print-order-status-txt">Pendiente</span></p>
+            </div>
+
+            <div class="ticket-signatures">
+                <br><br>
+                <p class="divider-sig">_______________________</p>
+                <p class="signature-label">Firma Cliente</p>
+            </div>
+            
+            <div class="ticket-footer">
+                <p class="divider">===============================</p>
+                <p class="thanks-msg">Conserve este comprobante para recoger su pieza.</p>
+                <p class="fine-print" id="print-order-store-footer">Todo encargo requiere anticipo mínimo del 30%. Si se cancela el trabajo, se retendrá un cargo por diseño y fundición.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ETIQUETAS DE JOYERÍA (CON CÓDIGO DE BARRAS) -->
+    <div id="print-label-overlay" class="print-only">
+        <div class="label-container">
+            <div class="label-item">
+                <div class="label-title" id="print-lbl-store-name">La Central</div>
+                <div class="label-desc" id="print-lbl-name">Anillo Oro 14K</div>
+                <div class="label-row">
+                    <span id="print-lbl-metal">O.14K</span>
+                    <span id="print-lbl-weight">3.50 gr</span>
+                </div>
+                <div class="label-price" id="print-lbl-price">$5,500.00</div>
+                <svg id="print-lbl-barcode" class="barcode-svg"></svg>
+            </div>
+        </div>
+    </div>
+    <!-- FLOATING CART PREVIEW (SHRINE STYLE) -->
+    <div id="floating-cart-preview" class="floating-cart-capsule hidden">
+        <div class="floating-cart-icon-box">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+            </svg>
+        </div>
+        <div class="floating-cart-items-preview" id="floating-cart-preview-items">
+            <!-- Dynamic emojis render here -->
+        </div>
+        <div class="floating-cart-badge" id="floating-cart-preview-count">0</div>
+    </div>
+
+    <!-- ==================== CARGA DE SCRIPTS ==================== -->
+    <!-- Librerías JS Locales y Offline -->
+    <script src="../static/js/jsbarcode.all.min.js"></script>
+    <script src="../static/js/chart.min.js"></script>
+    <!-- Lógica de la Aplicación -->
+    <script src="../static/js/app.js"></script>
+
+</body>
+</html>
